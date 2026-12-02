@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دورة تجريبية — المتميزون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#0b4a6d;--g:#d99b14;--bg:#f4f7f9;--t:#1d2b34;--m:#5a6f7c;--ok:#1f8a4c;--no:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--t);line-height:1.8}
+h1,h2,h3{font-family:'El Messiri',serif;line-height:1.4;margin:0 0 .5em}
+button{font-family:inherit;cursor:pointer}
+header{background:var(--b);color:#fff;padding:18px 20px;border-bottom:5px solid var(--g);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-family:'El Messiri';font-size:30px}
+.logo small{display:block;color:var(--g);font-size:13px;margin-top:-6px}
+header .meta{margin-inline-start:auto;font-size:14px;opacity:.9;direction:ltr;text-align:left}
+.menu-btn{display:none;background:var(--g);color:var(--b);border:0;border-radius:10px;padding:8px 14px;font-weight:700}
+.wrap{display:flex;gap:20px;max-width:1200px;margin:20px auto;padding:0 16px;align-items:flex-start}
+aside{flex:0 0 280px;background:#fff;border-radius:16px;padding:18px;position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 2px 10px rgba(11,74,109,.08)}
+main{flex:1;min-width:0}
+.bar{height:10px;background:#e3ebf0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.nav a{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;color:var(--t);text-decoration:none;font-weight:600;margin-top:6px}
+.nav a.on{background:var(--b);color:#fff}.nav a:hover:not(.on){background:#eef4f8}
+.wk{font-size:13px;color:var(--m);margin-top:14px;font-weight:700}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 10px rgba(11,74,109,.08);margin-bottom:18px}
+.hero{text-align:center;background:var(--b);color:#fff}
+.hero .en{font-family:'IBM Plex Sans Arabic';font-size:54px;font-weight:700;letter-spacing:6px;color:var(--g);direction:ltr}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tags span{background:#eef4f8;color:var(--b);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:600}
+.unum{font-family:'El Messiri';font-size:64px;color:var(--g);line-height:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.tabs button{border:2px solid var(--b);background:#fff;color:var(--b);border-radius:10px;padding:8px 14px;font-weight:700}
+.tabs button.on{background:var(--b);color:#fff}
+.steps{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.steps button{border:0;background:#e3ebf0;border-radius:99px;padding:6px 16px;font-weight:700;color:var(--b)}
+.steps button.on{background:var(--g);color:var(--b)}.steps button.done::after{content:" ✓"}
+.box{border-radius:12px;padding:12px 16px;margin:12px 0}
+.key{background:#0b4a6d;color:#fff;border-radius:14px;padding:16px 20px;margin:0 0 16px}.key b{color:#d99b14;font-family:'El Messiri';font-size:19px}.key ul{margin:6px 0 0;padding-inline-start:20px}.key li{margin:4px 0}
+.gold{background:#fff7e6;border:2px solid #d99b14;border-radius:14px;padding:14px 18px;margin:16px 0;display:flex;gap:12px;align-items:flex-start}.gold svg{flex:none}.gold b{color:#8a5f00;font-family:'El Messiri';font-size:18px;display:block}
+.plan td:first-child{white-space:nowrap;font-weight:700}.plan input{width:22px;height:22px;accent-color:#0b4a6d}.plan tr.dn td{background:#e6f5ec}
+.timer{position:sticky;top:8px;z-index:5;background:#d99b14;color:#0b4a6d;font-weight:800;border-radius:12px;padding:8px 16px;display:inline-block}
+.tip{background:#fff7e6;border:1px solid #f0d49a}.warn{background:#fdecea;border:1px solid #f3b8b1}.note{background:#eaf3f8;border:1px solid #bcd6e5}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid #d7e2e9;padding:8px 10px;text-align:right}th{background:var(--b);color:#fff}
+.pair{font-weight:700;color:var(--b);background:#eef4f8;border-radius:8px;padding:2px 10px;white-space:nowrap}
+.btn{background:var(--b);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700}
+.btn.g{background:var(--g);color:var(--b)}.btn.o{background:#fff;color:var(--b);border:2px solid var(--b)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.q{border:1px solid #d7e2e9;border-radius:12px;padding:14px;margin:12px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.opts button{border:2px solid #d7e2e9;background:#fff;border-radius:10px;padding:8px;font-weight:600;text-align:right}
+.opts button.sel{border-color:var(--b);background:#eef4f8}
+.opts button.ok{border-color:var(--ok);background:#e6f5ec}.opts button.no{border-color:var(--no);background:#fdecea}
+.exp{display:none;margin-top:8px;font-size:15px;color:var(--m)}.exp.show{display:block}
+.fc{perspective:900px;height:200px;margin:10px auto;max-width:460px;cursor:pointer}
+.fc>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip>div{transform:rotateY(180deg)}
+.fc .s{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:20px;font-weight:700}
+.fc .f{background:var(--b);color:#fff}.fc .bk{background:#fff7e6;color:var(--t);transform:rotateY(180deg);font-size:17px;font-weight:500}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sum div{background:#eef4f8;border-radius:12px;padding:14px;border-top:4px solid var(--g)}
+.res{font-size:22px;font-weight:700;color:var(--b);margin-top:10px}
+footer{text-align:center;color:var(--m);font-size:14px;padding:20px}
+@media(max-width:860px){
+.menu-btn{display:block}
+aside{position:fixed;top:0;right:0;height:100dvh;max-height:none;width:290px;z-index:20;border-radius:0;transform:translateX(105%);transition:transform .3s;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+aside.open{transform:none}
+.shade{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15}.shade.open{display:block}
+.opts{grid-template-columns:1fr}.hero .en{font-size:36px}
+}
+</style>
+</head>
+<body>
+<header>
+<button class="menu-btn" onclick="drawer(true)" aria-label="فتح الفهرس">☰ الفهرس</button>
+<div class="logo"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12 4 25l28 13 28-13Z" fill="#d99b14"/><path d="M16 31v12c0 4 7 8 16 8s16-4 16-8V31l-16 7Z" fill="#d99b14" opacity=".85"/></svg><div><b>المتميزون</b><small>منصة تعليمية</small></div></div>
+<div class="meta">Mtmezon.com<br>info@mtmezon.com</div>
+</header>
+<div class="shade" id="shade" onclick="drawer(false)"></div>
+<div class="wrap">
+<aside id="side">
+<div style="font-weight:700">تقدمك في الدورة: <span id="pct">٠٪</span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<nav class="nav" id="nav"></nav>
+</aside>
+<main id="main"></main>
+</div>
+<footer>دورة تجريبية من منصة المتميزون — Mtmezon.com</footer>
+
+<script>
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const L=['أ','ب','ج','د'];
+let S={lessons:[],ex:0,quiz:0,lastQuiz:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('mtz_demo')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mtz_demo',JSON.stringify(S))}catch(e){}};
+
+const lessons=[
+{t:'ما التناظر اللفظي؟ وكيف تحله',h:`
+<div class="key"><b>النقاط الجوهرية في هذا الدرس</b><ul>
+<li>تبحث عن زوج كلمات بينهما <b>العلاقة نفسها</b>.</li>
+<li><b>الترتيب جزء من العلاقة</b>.</li></ul></div>
+<div class="gold"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#d99b14"/></svg><div><b>القاعدة الذهبية</b>كوّن جملة تربط الكلمتين، ثم طبّقها على الخيارات <b>بالترتيب نفسه</b>.</div></div>
+<p>مثال: <span class="pair">قلم : كتابة</span> — «القلم أداة للكتابة»، فيناظره <span class="pair">مقص : قص</span>.</p>
+<div class="box warn"><b>تنبيه:</b> <span class="pair">قص : مقص</span> خطأ لأن الترتيب معكوس.</div>
+@EX0@ @CK0@`},
+{t:'أمثلة على العلاقات',h:`
+<div class="key"><b>النقاط الجوهرية في هذا الدرس</b><ul>
+<li>كل سؤال تحكمه علاقة واحدة؛ حدّدها بدقة.</li>
+<li>إذا صلح خياران، فالإجابة هي <b>الأدق</b>.</li></ul></div>
+<div class="gold"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#d99b14"/></svg><div><b>القاعدة الذهبية</b><b>العلاقة أهم من المعنى:</b> لا تختر خياراً لأن كلماته قريبة من كلمات السؤال.</div></div>
+<table><tr><th>العلاقة</th><th>مثال</th></tr>
+<tr><td>جزء : كل</td><td><span class="pair">إصبع : يد</span></td></tr>
+<tr><td>تضاد</td><td><span class="pair">طويل : قصير</span></td></tr></table>
+@CK1@`}];
+const worked=[
+{q:'<span class="pair">قلم : كتابة</span>',o:['خبز : أكل','مقص : قص','ورق : رسم','يد : عمل'],a:1,e:'«القلم أداة للكتابة» و«المقص أداة للقص».'}];
+const checks=[
+{q:'<span class="pair">إصبع : يد</span>',o:['ورقة : قلم','غصن : شجرة','باب : مفتاح','ماء : كوب'],a:1,e:'جزء : كل؛ الغصن جزء من الشجرة.'},
+{q:'<span class="pair">شجاع : جبان</span>',o:['سريع : عاجل','كريم : بخيل','قوي : متين','كبير : ضخم'],a:1,e:'تضاد؛ والخيارات الأخرى ترادف.'}];
+const exercises=[
+{q:'<span class="pair">صفحة : كتاب</span>',o:['غصن : شجرة','قلم : دفتر','باب : مفتاح','سقف : مطر'],a:0,e:'جزء : كل.'},
+{q:'<span class="pair">بارد : ساخن</span>',o:['دافئ : حار','مظلم : مضيء','رطب : ماء','ثلج : شتاء'],a:1,e:'تضاد.'}];
+const pool=[
+{q:'<span class="pair">مقص : قص</span>',o:['خبز : أكل','سكين : قطع','يد : كتابة','ورق : رسم'],a:1,e:'أداة : وظيفة.'},
+{q:'<span class="pair">ورقة : شجرة</span>',o:['ريشة : طائر','ثمرة : بذرة','جذر : تربة','زهرة : عطر'],a:0,e:'جزء : كل.'},
+{q:'<span class="pair">كبير : صغير</span>',o:['واسع : فسيح','سهل : صعب','جميل : حسن','قليل : نادر'],a:1,e:'تضاد.'},
+{q:'<span class="pair">كتابة : قلم</span>',o:['مقص : قص','قص : مقص','ورق : كتاب','حبر : دفتر'],a:1,e:'وظيفة : أداة، بالترتيب نفسه.'}];
+const level=[
+{q:'<span class="pair">سمكة : زعانف</span>',o:['طائر : أجنحة','قطة : ذيل','بقرة : عشب','أسد : غابة'],a:0,e:'كائن : عضو حركته.',k:0},
+{q:'<span class="pair">حرارة : تبخّر</span>',o:['صيف : شتاء','نار : خشب','برودة : تجمّد','ماء : ثلج'],a:2,e:'سبب : نتيجة.',k:1},
+{q:'<span class="pair">مُهر : حصان</span>',o:['أسد : شبل','عجل : بقرة','دجاجة : بيضة','قط : هرّ'],a:1,e:'صغير الحيوان : الحيوان؛ «أسد : شبل» بترتيب معكوس.',k:2}];
+const skills=[['تحديد العلاقة',0],['السبب والنتيجة',1],['الترتيب',2]];
+let lv=null,lvT=null,lvLeft=0;
+function levelView(){
+ if(!lv) return `<div class="card"><h1>اختبار قياس المستوى</h1><p>${ar(level.length)} أسئلة في ${ar(level.length)} دقائق . يقيس مستواك قبل أن تبدأ، ويخبرك بما تحتاج التركيز عليه.</p>
+ ${S.level?`<div class="box note">آخر نتيجة لك: <b>${ar(S.level.c)} من ${ar(level.length)}</b></div>`:''}
+ <div class="box tip">أجب عن كل الأسئلة ثم اضغط «إنهاء الاختبار». إذا انتهى الوقت يُصحَّح الاختبار تلقائياً.</div>
+ <button class="btn g" onclick="startLv()">ابدأ الاختبار</button></div>`;
+ return `<div class="card"><h1>اختبار قياس المستوى</h1><div class="timer" id="tm"></div>`+lv.map((x,i)=>qHTML(x,'l'+i,false)).join('')+`<div class="row"><button class="btn g" onclick="endLv()">إنهاء الاختبار</button></div><div id="lr"></div></div>`;}
+function startLv(){lv=[...level].sort(()=>Math.random()-.5);lvLeft=level.length*60;render();tick();clearInterval(lvT);lvT=setInterval(tick,1000);}
+function tick(){const t=document.getElementById('tm');if(!t){clearInterval(lvT);return}
+ if(lvLeft<=0){t.textContent='انتهى الوقت';endLv();return}
+ t.textContent='الوقت المتبقي: '+ar(Math.floor(lvLeft/60))+':'+ar(String(lvLeft%60).padStart(2,'0'));lvLeft--;}
+function endLv(){if(!lv||document.getElementById('l0').dataset.done)return;clearInterval(lvT);lv.forEach((x,i)=>QS['l'+i]=x);
+ const sc=[0,0,0],tot=[0,0,0];let c=0;lv.forEach((x,i)=>{tot[x.k]++;if(mark('l'+i)){sc[x.k]++;c++}});
+ let w=0;skills.forEach((_,k)=>{if(sc[k]/tot[k]<sc[w]/tot[w])w=k});
+ S.level={c};save();side();
+ lr.innerHTML=`<div class="res">نتيجتك: ${ar(c)} من ${ar(lv.length)}</div>`+skills.map(([n],k)=>{const p=Math.round(sc[k]/tot[k]*100);return `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><b>${n}</b><span>${ar(sc[k])} من ${ar(tot[k])}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')+
+ (c==lv.length?`<div class="box tip" style="margin-top:14px">مستوى ممتاز. راجع الملخص وانتقل إلى اختبار الباب.</div>`:`<div class="box warn" style="margin-top:14px"><b>ابدأ بتركيز بـ:</b> ${skills[w][0]} — ${w==2?'انتبه لترتيب الكلمتين في الدرس الأول':'راجع الدرس الثاني'}.</div>`)+
+ `<div class="row"><a class="btn" href="#u1" style="text-decoration:none">ابدأ الباب الأول ←</a><button class="btn o" onclick="lv=null;render()">إعادة الاختبار</button></div>`;}
+const plan=[
+['اليوم ١','اختبار قياس المستوى والدرس الأول','#level','٢٠ دقيقة'],
+['اليوم ٢','الدرس الثاني والملخص والتدريبات','#u1','٢٠ دقيقة'],
+['اليوم ٣','بطاقات الاستذكار واختبار الباب','#u1','٢٠ دقيقة']];
+function planView(){let d=[];try{d=JSON.parse(localStorage.getItem('mtz_demo_plan')||'[]')}catch(e){}
+ return `<div class="card"><h1>جدول المذاكرة</h1><p>علّم على كل يوم تنهيه، ويُحفظ ذلك على جهازك.</p>
+ <div class="bar" style="margin:10px 0"><i style="width:${Math.round(d.length/plan.length*100)}%"></i></div><p style="margin:0 0 8px">أنجزت ${ar(d.length)} من ${ar(plan.length)} أيام</p>
+ <table class="plan"><tr><th>اليوم</th><th>المهمة</th><th>المدة</th><th>تم</th></tr>${plan.map((r,i)=>`<tr class="${d.includes(i)?'dn':''}"><td>${r[0]}</td><td><a href="${r[2]}" style="color:inherit">${r[1]}</a></td><td style="white-space:nowrap">${r[3]}</td><td><input type="checkbox" aria-label="${r[0]}" ${d.includes(i)?'checked':''} onchange="pd(${i},this.checked)"></td></tr>`).join('')}</table>
+ <div class="box tip"><b>نصيحة:</b> ذاكر في وقت ثابت كل يوم.</div></div>`;}
+function pd(i,c){let d=[];try{d=JSON.parse(localStorage.getItem('mtz_demo_plan')||'[]')}catch(e){}d=d.filter(x=>x!==i);if(c)d.push(i);try{localStorage.setItem('mtz_demo_plan',JSON.stringify(d))}catch(e){}render();}
+const cards=[
+['القاعدة الذهبية','كوّن جملة تربط الكلمتين، ثم طبّقها على الخيارات بالترتيب نفسه'],['جزء : كل','إصبع : يد — غصن : شجرة'],['تضاد','طويل : قصير — شجاع : جبان']];
+const qHTML=(x,id,live)=>`<div class="q" id="${id}"><div>${x.q}</div><div class="opts">${x.o.map((o,i)=>`<button onclick="pick('${id}',${i},${live})">${L[i]}) ${o}</button>`).join('')}</div><div class="exp">${x.e}</div></div>`;
+const QS={};
+function pick(id,i,live){const el=document.getElementById(id),x=QS[id];if(el.dataset.done)return;
+ const bs=el.querySelectorAll('.opts button');bs.forEach(b=>b.classList.remove('sel'));bs[i].classList.add('sel');el.dataset.sel=i;
+ if(live)mark(id);}
+function mark(id){const el=document.getElementById(id),x=QS[id],s=+el.dataset.sel;el.dataset.done=1;const bs=el.querySelectorAll('.opts button');
+ bs[x.a].classList.add('ok');if(!isNaN(s)&&s!==x.a)bs[s].classList.add('no');el.querySelector('.exp').classList.add('show');return s===x.a;}
+function workedHTML(x,id){QS[id]=x;return `<div class="box note"><b>مثال محلول:</b> ${x.q}<div>${x.o.map((o,i)=>L[i]+') '+o).join(' &nbsp; ')}</div><button class="btn o" style="margin-top:8px" onclick="this.nextElementSibling.style.display='block';this.remove()">حاول أولاً، ثم اعرض الحل</button><div style="display:none;margin-top:8px"><b>الإجابة: ${L[x.a]})</b> ${x.e}</div></div>`;}
+function checkHTML(x,id){QS[id]=x;return `<div style="margin-top:14px;font-weight:700;color:var(--b)">تحقق من فهمك</div>`+qHTML(x,id,true);}
+
+const progress=()=>Math.round(S.lessons.length/lessons.length*60+(S.ex?20:0)+(S.quiz?20:0));
+function side(){const p=progress();pct.textContent=ar(p)+'٪';pbar.style.width=p+'%';
+ const h=location.hash||'#start';
+ nav.innerHTML=`<a href="#start" class="${h=='#start'?'on':''}">ابدأ من هنا</a><a href="#plan" class="${h=='#plan'?'on':''}">جدول المذاكرة</a><a href="#level" class="${h=='#level'?'on':''}"><span>اختبار قياس المستوى</span><span>${S.level?ar(S.level.c)+'/'+ar(level.length):''}</span></a><div class="wk">الأسبوع الأول</div><a href="#u1" class="${h=='#u1'?'on':''}"><span>الباب ١: التناظر اللفظي</span><span>${ar(p)}٪</span></a><div class="wk" style="opacity:.7">الأبواب الكاملة متاحة للمشتركين</div>`;}
+
+let tab='lessons',cur=null,quizSet=[];
+function start(){return `<div class="card hero"><div class="en">DEMO</div><h1>دورة تجريبية — القدرات العامة (لفظي)</h1><p>نسخة قصيرة تعرض لك طريقة الدورات في منصة المتميزون</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn g" href="#level" style="text-decoration:none">ابدأ باختبار قياس المستوى</a><a class="btn o" href="#u1" style="text-decoration:none">ابدأ الباب الأول ←</a></div></div>
+<div class="card"><h2>كيف تستخدم الدورة؟</h2><table><tr><th>القسم</th><th>ماذا تجد فيه</th></tr>
+<tr><td>جدول المذاكرة</td><td>خطة يومية تعلّم عليها.</td></tr>
+<tr><td>القاعدة الذهبية</td><td>أهم قاعدة في كل درس.</td></tr>
+<tr><td>اختبار قياس المستوى</td><td>يحدد مستواك قبل البدء.</td></tr>
+<tr><td>الدروس</td><td>شرح قصير وأسئلة تصحَّح فوراً.</td></tr>
+<tr><td>الملخص</td><td>مراجعة سريعة.</td></tr>
+<tr><td>تدريبات الباب</td><td>أسئلة بحلول مشروحة.</td></tr>
+<tr><td>اختبار الباب</td><td>أسئلة تتغير كل محاولة.</td></tr>
+<tr><td>بطاقات الاستذكار</td><td>اضغط البطاقة لقلبها.</td></tr></table>
+<div class="box tip">يُحفظ تقدمك تلقائياً.</div></div>`;}
+function unit(){return `<div class="card"><div class="unum">١</div><h1>التناظر اللفظي</h1>
+<div class="tags"><span>الأسبوع الأول</span><span>درسان قصيران</span><span>إنجازك: ${ar(progress())}٪</span></div>
+<div class="box note"><b>بنهاية هذا الباب ستكون قادراً على أن:</b> تحدد العلاقة بين زوج من الكلمات، وتختار الزوج المناظر لها بخطوات واضحة.</div>
+<div class="tabs">${[['lessons','الدروس'],['sum','الملخص'],['ex','تدريبات الباب'],['quiz','اختبار الباب'],['fc','بطاقات الاستذكار']].map(([k,v])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('')}</div>
+<div id="tb"></div></div>`;}
+function lessonTab(){if(cur===null){cur=lessons.findIndex((_,i)=>!S.lessons.includes(i));if(cur<0)cur=0;}
+ const l=lessons[cur];let h=l.h.replace('@EX0@',workedHTML(worked[0],'w0'))
+ .replace('@CK0@',checkHTML(checks[0],'c0')).replace('@CK1@',checkHTML(checks[1],'c1'));
+ return `<div class="steps">${lessons.map((_,i)=>`<button class="${i==cur?'on':''} ${S.lessons.includes(i)?'done':''}" onclick="cur=${i};render()">الدرس ${ar(i+1)}</button>`).join('')}</div>
+ <h2>${l.t}</h2>${h}<div class="row">${cur>0?`<button class="btn o" onclick="cur--;render()">→ الدرس السابق</button>`:'<span></span>'}
+ <button class="btn g" onclick="doneL()">${S.lessons.includes(cur)?'✓ أنهيت هذا الدرس':'أنهيت هذا الدرس'}</button>
+ ${cur<lessons.length-1?`<button class="btn" onclick="cur++;render()">الدرس التالي ←</button>`:`<button class="btn" onclick="tab='sum';render()">إلى الملخص ←</button>`}</div>`;}
+function doneL(){if(!S.lessons.includes(cur))S.lessons.push(cur);save();if(cur<lessons.length-1)cur++;else tab='sum';render();}
+function sumTab(){return `<div class="sum"><div><b>طريقة الحل</b><br>جملة تربط الكلمتين، ثم تطبيقها على الخيارات.</div><div><b>الترتيب</b><br>العلاقة تأتي بالترتيب نفسه.</div></div>
+ <div class="gold"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#d99b14"/></svg><div><b>القاعدة الذهبية</b>الجملة أولاً، ثم الخيارات، ثم الترتيب.</div></div><div class="box warn"><b>أخطاء شائعة:</b><ul style="margin:6px 0"><li>الاختيار لقرب الموضوع لا العلاقة.</li><li>إهمال الترتيب.</li></ul></div>`;}
+function exTab(){exercises.forEach((x,i)=>QS['e'+i]=x);return exercises.map((x,i)=>qHTML(x,'e'+i,false)).join('')+`<div class="row"><button class="btn g" onclick="showEx()">إظهار النتيجة</button></div><div class="res" id="exr"></div>`;}
+function showEx(){const n=exercises.filter((_,i)=>isNaN(+document.getElementById('e'+i).dataset.sel)).length;
+ if(n&&!window.__ok){window.__ok=1;exr.textContent='تركت '+ar(n)+' سؤال دون إجابة. اضغط «إظهار النتيجة» مرة أخرى للمتابعة.';return;}
+ window.__ok=0;let c=0;exercises.forEach((_,i)=>{if(mark('e'+i))c++});exr.textContent='نتيجتك: '+ar(c)+' من '+ar(exercises.length);S.ex=1;save();side();}
+function newQuiz(){quizSet=[...pool].sort(()=>Math.random()-.5).slice(0,3);}
+function quizTab(){if(!quizSet.length)newQuiz();quizSet.forEach((x,i)=>QS['z'+i]=x);
+ return `<p>${ar(3)} أسئلة عشوائية${S.lastQuiz!==null?' — آخر نتيجة: '+ar(S.lastQuiz)+' من ٣':''}</p>`+quizSet.map((x,i)=>qHTML(x,'z'+i,false)).join('')+`<div class="row"><button class="btn g" onclick="endQuiz()">إنهاء الاختبار</button><button class="btn o" onclick="newQuiz();render()">اختبار جديد</button></div><div class="res" id="zr"></div>`;}
+function endQuiz(){let c=0;quizSet.forEach((_,i)=>{if(mark('z'+i))c++});zr.textContent='نتيجتك: '+ar(c)+' من ٣';S.quiz=1;S.lastQuiz=c;save();side();}
+let fi=0,known=[],only=false,order=cards.map((_,i)=>i);
+function fcTab(){try{known=JSON.parse(localStorage.getItem('mtz_demo_fc')||'[]')}catch(e){}
+ let list=only?order.filter(i=>!known.includes(i)):order;if(!list.length)return `<p class="res">أتقنت جميع البطاقات 🎉</p><button class="btn o" onclick="only=false;render()">عرض الكل</button>`;
+ fi=fi%list.length;const c=cards[list[fi]];
+ return `<p>أتقنت ${ar(known.length)} من ${ar(cards.length)} — بطاقة ${ar(fi+1)} من ${ar(list.length)}</p>
+ <div class="fc" onclick="this.classList.toggle('flip')"><div><div class="s f">${c[0]}</div><div class="s bk">${c[1]}</div></div></div>
+ <div class="row" style="justify-content:center"><button class="btn" onclick="kn(${list[fi]},1)">أتقنتها</button><button class="btn o" onclick="kn(${list[fi]},0)">أحتاج مراجعتها</button>
+ <button class="btn o" onclick="order.sort(()=>Math.random()-.5);fi=0;render()">خلط</button><button class="btn o" onclick="only=!only;fi=0;render()">${only?'عرض الكل':'غير المتقنة فقط'}</button></div>`;}
+function kn(i,k){known=known.filter(x=>x!==i);if(k)known.push(i);try{localStorage.setItem('mtz_demo_fc',JSON.stringify(known))}catch(e){}fi++;render();}
+function render(){const h=location.hash||'#start';
+ if(h!='#level'){clearInterval(lvT);lv=null}
+ if(h=='#level')main.innerHTML=levelView();
+ else if(h=='#plan')main.innerHTML=planView();
+ else if(h=='#u1'){main.innerHTML=unit();tb.innerHTML={lessons:lessonTab,sum:sumTab,ex:exTab,quiz:quizTab,fc:fcTab}[tab]();}
+ else main.innerHTML=start();side();}
+function drawer(o){side_el.classList.toggle('open',o);shade.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}
+const side_el=document.getElementById('side');
+window.addEventListener('hashchange',()=>{drawer(false);scrollTo(0,0);render()});
+render();
+</script>
+</body>
+</html>
